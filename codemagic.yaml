@@ -13,7 +13,8 @@ workflows:
           chmod +x setup-build-ipa.sh build-ipa-local.sh
       - name: Download decrypted Spotify IPA
         script: |
-          curl -fL "$SPOTIFY_IPA_URL" -o Spotify-vanilla.ipa
+          curl -fL -g -H "Cookie: verified=2024-05-24" "$SPOTIFY_IPA_URL" -o Spotify-vanilla.ipa
+          ls -lh Spotify-vanilla.ipa
       - name: Set up environment and build IPA
         script: |
           ./setup-build-ipa.sh Spotify-vanilla.ipa
