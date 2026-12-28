@@ -1,10 +1,19 @@
-
 workflows:
-
-    sample-workflow:
-
-        name: Codemagic Sample Workflow
-
-        max_build_duration: 120
-
-        instance_type: mac_mini_m2
+  build-ipa:
+    name: Build EeveeSpotifyReincarnated IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Make build scripts executable
+        script: |
+          chmod +x setup-build-ipa.sh build-ipa-local.sh
+      - name: Set up build environment
+        script: |
+          ./setup-build-ipa.sh
+      - name: Build IPA
+        script: |
+          ./build-ipa-local.sh
+    artifacts:
+      - "**/*.ipa"
