@@ -17,6 +17,6 @@ workflows:
           ls -lh Spotify-vanilla.ipa
       - name: Set up environment and build IPA
         script: |
-          ./setup-build-ipa.sh Spotify-vanilla.ipa
+   ./setup-build-ipa.sh Spotify-vanilla.ipa || ./build-ipa-local.sh Spotify-vanilla.ipa
     artifacts:
       - "**/*.ipa"
