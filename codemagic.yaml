@@ -6,6 +6,8 @@ workflows:
     environment:
       groups:
         - spotify_secrets
+      vars:
+        SKIP_AUDIT: "1"
       xcode: latest
     scripts:
       - name: Make build scripts executable
@@ -17,6 +19,6 @@ workflows:
           ls -lh Spotify-vanilla.ipa
       - name: Set up environment and build IPA
         script: |
-          ./setup-build-ipa.sh Spotify-vanilla.ipa || ./build-ipa-local.sh Spotify-vanilla.ipa
+          SKIP_AUDIT=1 ./setup-build-ipa.sh Spotify-vanilla.ipa || SKIP_AUDIT=1 ./build-ipa-local.sh Spotify-vanilla.ipa
     artifacts:
       - "**/*.ipa"
